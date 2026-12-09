@@ -9,6 +9,7 @@ Completed historical phase notes live in `CHANGELOG.md`.
 
 - [ ] Configure Vercel Git integration for the PWA (`dev` staging, `main` production)
 - [ ] Validate the native Mac LaunchAgent and `python -m allaroundfood.worker --watch`
+- [ ] Share-sheet import: apply `0009` to the hosted project, issue a token, build the iPhone Shortcut — [setup](docs/share-sheet-import.md)
 
 ## Audit follow-ups — Video recipe parsing
 

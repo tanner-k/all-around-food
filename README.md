@@ -80,6 +80,7 @@ Two optional services add more:
 
 - Website links, Instagram and TikTok videos, screenshots and pasted text.
 - Queue imports offline. They are sent when you reconnect.
+- Share a post straight from Instagram, TikTok or Safari with an iPhone Shortcut. Links you already saved are skipped. See [share-sheet import](docs/share-sheet-import.md).
 - Every import becomes a **draft**. You review and edit it before it reaches your cookbook.
 
 ### 🔒 Your data, your device

@@ -23,8 +23,13 @@ supabase/
     ├── 0005_local_recipe_drafts.sql ← token-fenced transient drafts
     ├── 0006_library_sync.sql ← owner-scoped library, immutable revision batches, push/pull RPCs
     ├── 0007_shared_import_drafts.sql ← durable import draft publication
-    └── 0008_library_fingerprint.sql ← schema-independent SHA256 request fingerprint
+    ├── 0008_library_fingerprint.sql ← schema-independent SHA256 request fingerprint
+    └── 0009_share_sheet_import.sql ← token-checked share-sheet enqueue that skips repeat links
 ```
+
+Migration `0009` adds `enqueue_shared_import`, used by the phone share-sheet
+Shortcut; setup, token issue and revocation are in
+[`docs/share-sheet-import.md`](../docs/share-sheet-import.md).
 
 ## Required environment
 
@@ -57,6 +62,7 @@ psql "$SUPABASE_DB_URL" -f supabase/migrations/0005_local_recipe_drafts.sql
 psql "$SUPABASE_DB_URL" -f supabase/migrations/0006_library_sync.sql
 psql "$SUPABASE_DB_URL" -f supabase/migrations/0007_shared_import_drafts.sql
 psql "$SUPABASE_DB_URL" -f supabase/migrations/0008_library_fingerprint.sql
+psql "$SUPABASE_DB_URL" -f supabase/migrations/0009_share_sheet_import.sql
 ```
 
 `$SUPABASE_DB_URL` is the connection string from
