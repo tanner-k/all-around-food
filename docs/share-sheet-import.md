@@ -29,11 +29,11 @@ account sync, so the device you review on must be signed in.
 
 It returns JSON:
 
-| `status`       | Meaning                                                    |
-| -------------- | ---------------------------------------------------------- |
-| `queued`       | New link, a job was added (`id`, `kind`)                   |
-| `already_seen` | Shared or imported before; nothing was added (`id`)        |
-| `daily_limit`  | 50 new links in the last 24 hours; try again later         |
+| `status`       | Meaning                                             |
+| -------------- | --------------------------------------------------- |
+| `queued`       | New link, a job was added (`id`, `kind`)            |
+| `already_seen` | Shared or imported before; nothing was added (`id`) |
+| `daily_limit`  | 50 new links in the last 24 hours; try again later  |
 
 A wrong or revoked token is an HTTP error (`invalid share token`), as is shared
 text with no link in it.
@@ -54,6 +54,7 @@ link in the app's Import screen; that path does not check for repeats.
    ```
 
    Copy the value now. Only its hash is stored, so it cannot be shown again.
+
 3. **Note your project URL and anon key** (Project Settings → API). The anon key is
    the same public key the PWA already ships.
 
