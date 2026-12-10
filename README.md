@@ -313,7 +313,7 @@ uv run python -m allaroundfood.worker --watch    # polls every 30 s
 
 ### Step 4 · Try it
 
-Tap **Sign in to sync** and sign in with the emailed magic link. Import a recipe from `/app#/import`. The draft appears for review within one poll interval.
+Tap **Sign in to sync** and sign in with the emailed magic link. Import a recipe from `/app#/import`. The available worker polls every 30 seconds; processing takes additional time. The draft appears after processing succeeds. After a crash, recovery may first wait for the current lease to expire.
 
 ## 💾 Your data
 
@@ -336,15 +336,15 @@ The server orders changes by revision, not by device clocks. Conflicting edits g
 
 ## 📍 Project status
 
-| Area                                                              | Status                                                |
-| ----------------------------------------------------------------- | ----------------------------------------------------- |
-| Local app: cookbook, cook mode, planner, shopping, pantry, backup | ✅ In production                                      |
-| Premium UI: design tokens, motion, dark mode, cook-mode polish    | ✅ In production (2026-09-29)                         |
-| Recipe and import-draft account sync                              | ✅ Deployed; two-device proof pending                 |
-| Mac Mini import worker                                            | ✅ Running; sleep and crash recovery not yet observed |
-| Installed iPhone and iPad behavior                                | ⏳ Not yet verified on a physical device              |
-| Sync for plans, shopping, pantry and cooking history              | ⏳ Deferred                                           |
-| Recipe photos                                                     | ⏳ Planned                                            |
+| Area                                                              | Status                                                                                                         |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Local app: cookbook, cook mode, planner, shopping, pantry, backup | ✅ In production                                                                                               |
+| Premium UI: design tokens, motion, dark mode, cook-mode polish    | ✅ In production (2026-09-29)                                                                                  |
+| Recipe and import-draft account sync                              | ✅ Deployed; two-device proof pending                                                                          |
+| Mac Mini import worker                                            | ✅ Running; crash restart observed; [remaining checks](docs/testing/mac-worker-reliability-2026-12-10.md) open |
+| Installed iPhone and iPad behavior                                | ⏳ Not yet verified on a physical device                                                                       |
+| Sync for plans, shopping, pantry and cooking history              | ⏳ Deferred                                                                                                    |
+| Recipe photos                                                     | ⏳ Planned                                                                                                     |
 
 Open work is in [TODO.md](TODO.md). Dated release evidence is in the [release record](docs/testing/local-first-pwa-release.md).
 
