@@ -10,6 +10,17 @@ and [ADR 0007](../docs/decisions/0007-personal-supabase-rearchitecture.md)).
 Migration `0007` publishes completed imports to the journal. Migration `0008_library_fingerprint.sql`
 repairs the push RPC's SHA256 call without changing saved receipts or library data.
 
+## Shared-link admission
+
+The `enqueue-shared-import` Edge Function and migration
+`20261210184124_shared_import_enqueue.sql` add scoped-token admission, durable
+source deduplication and an atomic UTC daily quota. This change is prepared for
+review; hosted rollout is pending. See [ADR 0011](../docs/decisions/0011-shared-import-enqueue.md)
+and the [contract, test and operator guide](../docs/testing/shared-import-enqueue.md).
+Run `bash supabase/tests/run.sh` for a new disposable local database; CI also runs
+that suite and the Deno handler tests. Edge configuration applies only to this
+function. Its public project key is separate from the scoped phone credential.
+
 ## Contents
 
 ```
@@ -28,12 +39,12 @@ supabase/
 
 ## Required environment
 
-| Variable | Used by | Notes |
-|---|---|---|
-| `SUPABASE_URL` | migration script, frontend, worker | Project URL, e.g. `https://xxxx.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | **migration script + worker only** | Bypasses RLS. **Never** ship to the browser/Vercel. |
-| `SUPABASE_ANON_KEY` | frontend online imports/export + keep-alive workflow | Public anon key; safe in the client, gated by RLS. |
-| `OWNER_USER_ID` | **migration script only** | uuid of the Supabase auth user that will own every migrated row. Create that user first (**Dashboard → Authentication → Users**), then copy its uuid. Required for a real run; not needed for `--dry-run`. |
+| Variable                    | Used by                                              | Notes                                                                                                                                                                                                      |
+| --------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SUPABASE_URL`              | migration script, frontend, worker                   | Project URL, e.g. `https://xxxx.supabase.co`                                                                                                                                                               |
+| `SUPABASE_SERVICE_ROLE_KEY` | **migration script + worker only**                   | Bypasses RLS. **Never** ship to the browser/Vercel.                                                                                                                                                        |
+| `SUPABASE_ANON_KEY`         | frontend online imports/export + keep-alive workflow | Public anon key; safe in the client, gated by RLS.                                                                                                                                                         |
+| `OWNER_USER_ID`             | **migration script only**                            | uuid of the Supabase auth user that will own every migrated row. Create that user first (**Dashboard → Authentication → Users**), then copy its uuid. Required for a real run; not needed for `--dry-run`. |
 
 ## Applying the migrations
 
@@ -189,6 +200,7 @@ confirms the URL/key pair can read through the REST API. Keep the service-role
 key out of this workflow; only the local worker and migration script need it.
 
 ## Shared import publication (0007)
+
 `finish_import_job(text,uuid,jsonb,jsonb)` keeps the worker interface and now publishes a validated library draft plus immutable revision batch in the same transaction as `done`. It locks owner head then job row and rechecks the lease with wall-clock time after waiting. Existing drafts, tombstones, and saved/deleted recipes are never overwritten.
 
 Migration backfill reports published/skipped/invalid completed rows. Service-only `backfill_import_drafts()` can retry still-present results; invalid/unpublished completed sources remain for recovery. Already-cleaned results require a surviving device's reviewed migration. Acknowledgement and cleanup affect only temporary job/source fields, never shared records.

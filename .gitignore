@@ -74,3 +74,6 @@ data/receipt-images/
 backend/data/video-import-audio/
 data/video-import-audio/
 backend/.coverage
+
+# Supabase CLI cache and linked-project metadata
+supabase/.temp/

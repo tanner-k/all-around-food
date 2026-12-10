@@ -106,9 +106,16 @@ the command output as evidence before reporting it as running:
    `KeepAlive` starts a replacement and polling resumes.
 3. Turn the Mac off with a queued job. After boot and user login, confirm the
    watcher starts and drains the still-pending job.
-4. During a claimed job, terminate the worker and confirm the queue's lease
-   expiry/reclaim path recovers it. This depends on the Task 7 lease protocol;
-   do not claim it passed until that code and a disposable queue are available.
+4. During a controlled owner-scoped job, terminate the worker and observe the
+   existing lease expire naturally, then confirm reclaim and the final
+   job/draft result. Do not interrupt unrelated jobs. A replacement process
+   alone is not proof that the interrupted import recovered.
 
-No Mac Mini checkout, access, installation, or running status has been
-established by committing these templates.
+Crash reclaim can wait for the remaining ten-minute lease, then the next poll
+and processing. Explicit import errors need Retry in the app; a process
+restart does not clear them.
+
+The installed worker passed runtime checks and a controlled crash restart on
+2026-12-10. The interrupted job recovered naturally on attempt two and published one shared draft. Fresh reboot/login,
+sleep/wake and physical-device import checks remain open. See the
+[verification record](../../docs/testing/mac-worker-reliability-2026-12-10.md).

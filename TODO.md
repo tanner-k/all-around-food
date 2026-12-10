@@ -9,6 +9,7 @@ Completed historical phase notes live in `CHANGELOG.md`.
 
 - [ ] Configure Vercel Git integration for the PWA (`dev` staging, `main` production)
 - [ ] Validate the native Mac LaunchAgent and `python -m allaroundfood.worker --watch`
+  - [Runtime and crash restart evidence](docs/testing/mac-worker-reliability-2026-12-10.md) recorded on December 10; natural job recovery also passed; fresh reboot/login, sleep/wake and Tanner review remain open.
 
 ## Audit follow-ups — Video recipe parsing
 
@@ -81,3 +82,5 @@ Completed historical phase notes live in `CHANGELOG.md`.
   - `Menu` should flip up when there is no room below.
   - DropZone emoji pills.
   - Optionally strengthen the secondary `Button` border.
+
+- [ ] Review and release the scoped share-to-import endpoint (Onigiri AAF-58); [rollout and physical-device checks](docs/testing/shared-import-enqueue.md) remain pending
