@@ -9,7 +9,8 @@ on:
 jobs:
   frontend:
     name: Frontend · lint · typecheck · unit · PWA
-    runs-on: ubuntu-latest
+    # Playwright 1.60 does not support ubuntu-26.04 (now ubuntu-latest).
+    runs-on: ubuntu-24.04
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://aaf-mock.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: public-test-key
