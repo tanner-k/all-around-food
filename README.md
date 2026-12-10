@@ -342,6 +342,7 @@ The server orders changes by revision, not by device clocks. Conflicting edits g
 | Premium UI: design tokens, motion, dark mode, cook-mode polish    | ✅ In production (2026-09-29)                                                                                  |
 | Recipe and import-draft account sync                              | ✅ Deployed; two-device proof pending                                                                          |
 | Mac Mini import worker                                            | ✅ Running; crash restart observed; [remaining checks](docs/testing/mac-worker-reliability-2026-12-10.md) open |
+| Shared-link enqueue endpoint                                      | Prepared for review; [contract and rollout](docs/testing/shared-import-enqueue.md)                             |
 | Installed iPhone and iPad behavior                                | ⏳ Not yet verified on a physical device                                                                       |
 | Sync for plans, shopping, pantry and cooking history              | ⏳ Deferred                                                                                                    |
 | Recipe photos                                                     | ⏳ Planned                                                                                                     |

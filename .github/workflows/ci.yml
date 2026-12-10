@@ -98,6 +98,23 @@ jobs:
         if: hashFiles('backend/pyproject.toml') != ''
         run: cd backend && uv run pytest
 
+  shared-import:
+    name: Shared import · Edge · SQL concurrency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.8.3
+      - name: Check and test Edge function
+        run: |
+          deno fmt --check supabase/functions/enqueue-shared-import
+          deno lint --no-config supabase/functions/enqueue-shared-import
+          deno check --no-config supabase/functions/enqueue-shared-import/index.ts
+          deno test --no-config supabase/functions/enqueue-shared-import
+      - name: Test disposable database and concurrent enqueue
+        run: bash supabase/tests/run.sh
+
   docs-sync:
     name: CLAUDE.md == AGENTS.md
     runs-on: ubuntu-latest

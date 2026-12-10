@@ -1,0 +1,2 @@
+[functions.enqueue-shared-import]
+verify_jwt = false

@@ -82,3 +82,5 @@ Completed historical phase notes live in `CHANGELOG.md`.
   - `Menu` should flip up when there is no room below.
   - DropZone emoji pills.
   - Optionally strengthen the secondary `Button` border.
+
+- [ ] Review and release the scoped share-to-import endpoint (Onigiri AAF-58); [rollout and physical-device checks](docs/testing/shared-import-enqueue.md) remain pending
